@@ -2,7 +2,7 @@
 
 Practical exercises for Introduction to Bioinformatics and Computational Biology (2026/2027).
 
-This repository contains Bash scripts developed during TP7, TP8a, TP8b, and the Scripting Evaluation, together with the Git exercises from TP10.
+This repository contains Bash scripts developed during TP7, TP8a, and TP8b, together with the Git exercises from TP10. The final Scripting Evaluation is maintained separately in a private coursework repository.
 
 ## Repository Structure
 
@@ -11,7 +11,6 @@ This repository contains Bash scripts developed during TP7, TP8a, TP8b, and the 
 | `TP7_Bash_basics/` | Scripts 1–17: introductory Bash exercises |
 | `TP8a_Bash_scripting/` | Scripts 18–30: Bash scripting exercises |
 | `TP8b_Bash_scripting/` | Scripts 31–36: further Bash exercises |
-| `Scripting_Evaluation/` | Evaluation scripts and FASTQ quality-control workflow |
 | `Project_ibbc/` | Small example files used by the exercises |
 
 The repository root also contains `samples.txt` and `samplelist2.txt`, used by scripts that read sample lists.
@@ -23,9 +22,8 @@ The root-level `script31.sh`, `script32.sh`, and `script33.sh` were used for the
 - Bash
 - Standard Unix command-line utilities
 - `tar` for the FASTA compression exercise
-- `fastp` for the paired-end FASTQ quality-control evaluation
 
-The introductory Bash exercises were developed on macOS. The Scripting Evaluation was tested in a Linux environment on the Loki cluster.
+The introductory Bash exercises were developed on macOS. The final Scripting Evaluation was tested separately on the Loki Linux cluster.
 
 ## Running the Bash Exercises
 
@@ -60,30 +58,15 @@ These are teaching examples, not real sequencing datasets.
 
 ## Scripting Evaluation
 
-The evaluation consists of:
+The original fastp-based evaluation was an initial implementation. It has been superseded by a validated three-script workflow using FastQC, Trimmomatic, and MultiQC:
 
-1. `evaluation1.sh`: creation of an analysis directory structure.
-2. `evaluation2.sh`: initial configuration for paired-end FASTQ quality control.
-3. `evaluation2_workflow.sh`: operational workflow using fastp.
-4. `evaluation3_qc_summary.sh`: aggregation of fastp quality-control results.
+1. `evaluation1.sh`: automated project directory creation.
+2. `evaluation2_workflow.sh`: manifest-driven paired-end quality control and preprocessing, with interactive default/custom parameters, batch mode, dry-run validation, and execution logs.
+3. `evaluation3_qc_summary.sh`: automated comparison of run parameters, read retention, sequence lengths, and FastQC module status, including read-count consistency checks.
 
-The workflow uses a project directory, by default:
+The final implementation was tested on a small demonstration dataset on Loki, with a separate 101-sample-ID dry run. This dry run reused the demonstration FASTQ pair and was not a benchmark on 101 independent biological samples.
 
-```bash
-$HOME/IBBC_analysis
-```
-
-The fastp executable defaults to:
-
-```bash
-$HOME/miniconda3/envs/tools_qc/bin/fastp
-```
-
-The operational workflow supports environment-variable configuration, including `PROJECT`, `FASTP`, and `MANIFEST`.
-
-FASTQ input files and a corresponding manifest must be supplied separately. The complete sequencing datasets are not included in this repository.
-
-The workflow was tested with a small demonstration dataset. A separate manifest-based dry run was used to assess scalability without processing 101 independent datasets.
+The current evaluation source and its documentation are maintained in a separate private repository pending course assessment. The previous fastp-based implementation remains available in this repository's Git history; it is no longer part of the current coursework tree.
 
 ## Notes
 
