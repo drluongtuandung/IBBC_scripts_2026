@@ -2,7 +2,7 @@
 
 Practical exercises for Introduction to Bioinformatics and Computational Biology (2026/2027).
 
-This repository contains Bash scripts developed during TP7, TP8a, and TP8b, together with the Git exercises from TP10. The final Scripting Evaluation is maintained separately in a private coursework repository.
+This repository contains Bash scripts developed during TP7, TP8a, and TP8b, together with the Git exercises from TP10. The final Scripting Evaluation is maintained separately in the [IBBC Scripting Evaluation repository](https://github.com/drluongtuandung/IBBC_Scripting_Evaluation).
 
 ## Repository Structure
 
@@ -66,7 +66,7 @@ The original fastp-based evaluation was an initial implementation. It has been s
 
 The final implementation was tested on a small demonstration dataset on Loki, with a separate 101-sample-ID dry run. This dry run reused the demonstration FASTQ pair and was not a benchmark on 101 independent biological samples.
 
-The current evaluation source and its documentation are maintained in a separate private repository pending course assessment. The previous fastp-based implementation remains available in this repository's Git history; it is no longer part of the current coursework tree.
+The current evaluation source and its documentation are available in the [IBBC Scripting Evaluation repository](https://github.com/drluongtuandung/IBBC_Scripting_Evaluation). The previous fastp-based implementation remains available in this repository's Git history; it is no longer part of the current coursework tree.
 
 ## Notes
 
